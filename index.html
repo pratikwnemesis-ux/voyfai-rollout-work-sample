@@ -191,7 +191,7 @@ function draw(){
  for(let w=0;w<=12;w+=2)s+=`<text x="${X(w)}" y="290" fill="#8ea0c6" font-size="12" text-anchor="middle">wk ${w}</text>`;
  s+=`<path d="${path(typ)}" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 6"/>`;
  if(mode==='both'){s+=`<path d="${path(fol)} L ${X(12)} 260 L ${X(0)} 260 Z" fill="rgba(20,184,166,.12)"/><path d="${path(fol)}" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>`;
-  s+=`<text x="${X(12)-4}" y="${Y(88)-12}" fill="#99f6e4" font-size="14" font-weight="700" text-anchor="end">88% of work in the tool</text>`}
+  s+=`<text x="${X(12)-4}" y="${Y(88)+28}" fill="#99f6e4" font-size="14" font-weight="700" text-anchor="end">88% of work in the tool</text>`}
  s+=`<text x="${X(12)-4}" y="${Y(28)+22}" fill="#94a3b8" font-size="14" font-weight="700" text-anchor="end">28%: back to email and Excel</text>`;
  marks.forEach((m,i)=>{const v=mode==='both'?fol[m[0]]:typ[m[0]],x=X(m[0]),y=Y(v);
   s+=`<g class="mk${i===cur?' on':''}" data-i="${i}"><circle class="o" cx="${x}" cy="${y}" r="11" fill="${i===cur?'#fbbf24':'#0b1730'}" stroke="#fbbf24" stroke-width="3"/><text x="${x}" y="${y-22}" fill="#fff" font-size="13" font-weight="700" text-anchor="${m[0]===0?'start':m[0]===12?'end':'middle'}">${m[1]}</text></g>`});
