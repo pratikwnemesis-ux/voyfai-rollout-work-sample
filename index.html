@@ -1,140 +1,253 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A memo to Voyfai's product team – Pratik Wankhade</title>
+<title>From go-live to daily use – Pratik Wankhade for Voyfai</title>
 <style>
-:root{color-scheme:light;--paper:#fbfaf7;--ink:#1f1d1a;--mute:#6b665e;--rule:#e4dfd6;--mark:#fff1a8;--blue:#1e3a8a;--green:#166534;--amber:#92400e;--red:#9f1239}
+:root{color-scheme:light;--navy:#0b1730;--navy2:#13244a;--teal:#14b8a6;--teal2:#99f6e4;--coral:#f97362;--sun:#fbbf24;--ink:#0f172a;--mute:#64748b;--bg:#f4f7fb;--card:#fff;--line:#e2e8f0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#eeebe4;color:var(--ink);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif}
-.sheet{max-width:760px;margin:40px auto;background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 0 #d8d2c6;padding:56px 64px 64px}
-.memo{font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:30px}
-.memo div{display:grid;grid-template-columns:70px 1fr}
-.memo b{font-weight:700}
-h1{font-size:30px;line-height:1.2;margin:0 0 18px;font-weight:700}
-h2{font:700 13px/1.4 ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:40px 0 12px}
-p{margin:0 0 16px}
-mark{background:var(--mark);padding:0 2px}
-.short{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:8px 0 8px}
-ol.q{padding-left:22px}ol.q li{margin-bottom:12px}
-ol.q li span{display:block;color:var(--mute);font-size:16px}
-.ui{font:15px/1.5 ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif}
-.check{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:22px 24px;margin:6px 0 10px}
-.check .row{display:grid;grid-template-columns:1fr 90px;gap:14px;align-items:center;margin-bottom:12px}
-.check label{color:#3b3833}
-.check input{width:100%;padding:7px 9px;border:1px solid #cfc8bb;border-radius:4px;font:inherit;text-align:right}
-.verdict{margin-top:16px;border-top:1px dashed var(--rule);padding-top:14px}
-.verdict .tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:8px}
-.ok{background:#dcfce7;color:var(--green)}.watch{background:#fef3c7;color:var(--amber)}.risk{background:#ffe4e6;color:var(--red)}
-.verdict ul{padding-left:18px}.verdict li{margin-bottom:6px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.presets button{font:inherit;font-size:14px;border:1px solid #cfc8bb;background:var(--paper);border-radius:999px;padding:5px 12px;cursor:pointer}
-.presets button:hover{border-color:var(--ink)}
-.ticket{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:4px;padding:18px 22px;margin:6px 0 10px}
-.ticket dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px}
-.ticket dt{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
-.ticket .id{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--mute);font-size:13px;margin-bottom:8px}
-.note{font-size:14px;color:var(--mute)}
-ul.asks{padding-left:22px}ul.asks li{margin-bottom:10px}
-.sign{margin-top:40px}
-.sign .n{font-weight:700}
-.foot{max-width:760px;margin:0 auto 40px;padding:0 8px;font:13px/1.5 ui-sans-serif,system-ui,Arial,sans-serif;color:var(--mute)}
-@media (max-width:700px){.sheet{margin:0;padding:32px 22px;border:0}.check .row{grid-template-columns:1fr 80px}.ticket dl{grid-template-columns:1fr}}
-@media print{body{background:#fff}.sheet{box-shadow:none;border:0;margin:0}.presets{display:none}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d3a7a 0%,transparent 60%),var(--navy);color:#e8eefc;padding:48px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,var(--teal) 0 60px,var(--sun) 60px 120px,var(--coral) 120px 180px,#60a5fa 180px 240px);opacity:.9}
+.kick{display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2);font-weight:700}
+.kick i{width:28px;height:2px;background:var(--teal2);display:block}
+.hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.02;letter-spacing:-.025em;font-weight:850;margin:16px 0 14px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.sub{max-width:60ch;color:#b9c6e4;font-size:18px}
+.chartbox{margin-top:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px 20px 12px}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px}
+.legend{display:flex;gap:18px;font-size:14px;color:#c7d2ea}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{width:22px;height:4px;border-radius:4px;display:inline-block}
+.toggle{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:4px}
+.toggle button{padding:7px 14px;border-radius:999px;font-size:14px;color:#c7d2ea}
+.toggle button[aria-pressed=true]{background:var(--teal);color:var(--navy);font-weight:700}
+svg.curve{width:100%;height:auto;display:block}
+.mk{cursor:pointer}
+.mk circle.o{transition:r .15s}
+.mk:hover circle.o,.mk.on circle.o{r:15}
+.tip{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;margin-top:10px}
+.tip .wk{font-weight:850;font-size:28px;line-height:1;color:var(--navy2)}
+.tip .wk small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.tip h3{font-size:17px;margin-bottom:4px}
+.tip p{color:#334155;font-size:15px}
+/* sections */
+section.s{padding:64px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.02em}
+.sh p{color:var(--mute);max-width:56ch}
+.num{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;display:block}
+/* company cards */
+.tools{display:flex;gap:6px;background:#e7edf6;border-radius:999px;padding:4px}
+.tools button{padding:8px 16px;border-radius:999px;font-size:14px;color:#334155}
+.tools button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.cos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.co{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;text-align:center;transition:transform .12s,box-shadow .12s}
+.co:hover{transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(15,23,42,.35)}
+.co[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.co .nm{font-weight:750;font-size:15px;margin-top:6px}
+.co .ct{font-size:13px;color:var(--mute)}
+.co .st{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.g{background:#ccfbf1;color:#0f766e}.a{background:#fef3c7;color:#92400e}.r{background:#ffe4e1;color:#b42318}
+.ring{width:92px;height:92px;margin:0 auto;display:block}
+.panel{margin-top:14px;display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.pcard h3{font-size:18px;margin-bottom:10px}
+.acts{list-style:none;counter-reset:a}
+.acts li{counter-increment:a;position:relative;padding:0 0 12px 40px}
+.acts li:before{content:counter(a);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.upd{background:var(--navy);color:#dbe5fb;border-color:var(--navy)}
+.upd h3{color:#fff}
+.upd pre{white-space:pre-wrap;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cp{margin-top:12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;color:#fff}
+.fine{font-size:13px;color:var(--mute);margin-top:12px}
+/* ticket */
+.tix{background:#fff}
+.ba{display:grid;grid-template-columns:1fr 64px 1.25fr;align-items:center;gap:0}
+.said{background:#fff7ed;border:1px dashed #fdba74;border-radius:18px;padding:26px}
+.said q{display:block;font-size:24px;line-height:1.3;font-weight:750;letter-spacing:-.01em;quotes:"\201C" "\201D"}
+.said small{display:block;margin-top:10px;color:#9a3412}
+.arrow{display:grid;place-items:center}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(15,23,42,.5)}
+.ticket .top{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;font-size:14px}
+.ticket .top b{color:var(--teal2)}
+.ticket dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;padding:16px 18px}
+.ticket dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.ticket dd{font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#ffe4e1;color:#b42318}
+.swap{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.swap button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:14px}
+.swap button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.k .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.k h3{font-size:16px;margin-bottom:6px}
+.k p{font-size:14.5px;color:#475569}
+/* me */
+.me{background:var(--navy);color:#dbe5fb}
+.me .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+.me h2{color:#fff;margin-bottom:12px}
+.me p{margin-bottom:10px;color:#c2cde6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.stat strong{display:block;font-size:30px;line-height:1.05;color:var(--teal);font-weight:850}
+.stat span{font-size:14px;color:#c2cde6}
+.contact{margin-top:14px;font-weight:700;color:#fff}
+footer{padding:22px 0 34px;font-size:13px;color:var(--mute)}
+@media (max-width:900px){.cos{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.me .grid{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding:6px 0}.kit{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
-<div class="sheet">
 
-<div class="memo">
-  <div><b>To</b><span>Head of Product and Product Implementation Lead, Voyfai</span></div>
-  <div><b>From</b><span>Pratik Wankhade, applicant for Product Implementation Specialist</span></div>
-  <div><b>Re</b><span>Why operators go back to email and Excel, and what I would do about it</span></div>
-</div>
+<header class="hero"><div class="w">
+  <div class="kick"><i></i>Pratik Wankhade · for Voyfai's Product Implementation team</div>
+  <h1>From go-live to <em>daily use.</em></h1>
+  <p class="sub">Your posting asks for usage that is clearly up after six months, and tickets the product team trusts. Most tools lose their users quietly after the training team leaves. Here is the curve I would work against, and what I would do at each point.</p>
 
-<h1>Operators don't reject new tools. They return to whatever got them through yesterday.</h1>
+  <div class="chartbox">
+    <div class="chead">
+      <div class="legend"><span><b style="background:#64748b"></b>Typical rollout</span><span><b style="background:var(--teal)"></b>With close follow-up</span></div>
+      <div class="toggle" id="tg"><button aria-pressed="true" data-m="both">Both</button><button aria-pressed="false" data-m="typ">Typical only</button></div>
+    </div>
+    <svg class="curve" id="curve" viewBox="0 0 1000 300" role="img" aria-label="Share of work done in the tool over 12 weeks after go-live"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+</div></header>
 
-<p class="short">Your posting says that after six months, usage should be clearly up and the product team should trust the tickets that come from the field. This memo is how I would earn both, written before I have seen Compass, Customs or Hub from the inside, so read it as my way of working rather than a plan about your product.</p>
+<section class="s"><div class="w">
+  <div class="sh">
+    <div><span class="num">01 · Weekly view</span><h2>Five group companies, one glance</h2></div>
+    <div class="tools" id="tools"></div>
+  </div>
+  <div class="cos" id="cos"></div>
+  <div class="panel">
+    <div class="pcard"><h3 id="ah"></h3><ol class="acts" id="acts"></ol></div>
+    <div class="pcard upd"><h3>Monday update, drafted</h3><pre id="upd"></pre><button class="cp" id="cp">Copy</button></div>
+  </div>
+  <p class="fine">Companies and numbers are invented to show the method. The ring shows the share of that week's work done in the tool, not in email or Excel.</p>
+</div></section>
 
-<h2>Where I'm coming from</h2>
-<p>At Hero MotoCorp I helped take an eProcurement system live for 46+ dealers. Many of the people who had to use it had run purchasing on paper and phone calls for years, and nobody had asked them whether they wanted a new system. I prepared the user lists, ran user testing, trained teams on site and wrote short guides built on their own daily cases.</p>
-<p>The lesson I kept from it: <mark>the training day is the easy part.</mark> The real work starts when the trainer leaves and the old way is still one phone call away. That is the gap your Product Implementation Specialist role sits in.</p>
-<p>Today I'm on the product side at Alpas, a Y Combinator-backed AI startup in Berlin. I onboard customers, run demos, turn what users tell us into requirements and test cases, and test every release before it reaches them. So I know both ends: the operator who has a shipment to get out, and the engineer who needs a problem described precisely enough to fix it.</p>
+<section class="s tix"><div class="w">
+  <div class="sh">
+    <div><span class="num">02 · Field to product</span><h2>What operators say, and what engineers get</h2></div>
+    <p>A complaint only helps when it arrives as a problem someone can fix. Pick a case.</p>
+  </div>
+  <div class="ba">
+    <div class="said" id="said"></div>
+    <div class="arrow"><svg width="48" height="24" viewBox="0 0 48 24"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="#0b1730" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ticket"><div class="top"><span id="tid"></span><b id="ttype"></b></div><dl id="tdl"></dl></div>
+  </div>
+  <div class="swap" id="swap"></div>
+  <p class="fine">Invented examples of what operators often say after a go-live.</p>
+</div></section>
 
-<h2>Five questions I would ask operators in my first weeks</h2>
-<ol class="q">
-  <li>"Show me the last thing you did in Excel or email instead of the tool."
-    <span>One real case beats ten opinions. It tells me whether the gap is in the product, the process or the training.</span></li>
-  <li>"Which customer or which kind of shipment do you always do the old way?"
-    <span>Workarounds usually cluster around a few cases, and those are the ones worth a cheat sheet or a ticket.</span></li>
-  <li>"When something goes wrong in the tool, who do you ask?"
-    <span>If the answer is "my colleague who sits next to me", that colleague is probably the champion.</span></li>
-  <li>"What would make you trust the tool on your busiest day?"
-    <span>Adoption fails at peak volume, not on quiet mornings.</span></li>
-  <li>"What did the last system you were given get wrong?"
-    <span>People carry the last rollout into this one. It's better to hear it early.</span></li>
-</ol>
+<section class="s"><div class="w">
+  <div class="sh"><div><span class="num">03 · What I leave behind</span><h2>So the tool keeps working when I'm at the next company</h2></div></div>
+  <div class="kit">
+    <div class="k"><div class="ic" style="background:#ccfbf1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>One-page cheat sheets</h3><p>The five tasks each team does most, written with their own kind of shipment, updated after every release.</p></div>
+    <div class="k"><div class="ic" style="background:#fef3c7"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>A champion per company</h3><p>The colleague people already ask. Early access to changes and a direct line to me.</p></div>
+    <div class="k"><div class="ic" style="background:#e0e7ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3730a3" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h3>A weekly number</h3><p>Trained operators active, and share of real work in the tool, per company, every Monday.</p></div>
+    <div class="k"><div class="ic" style="background:#ffe4e1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b42318" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Field reports</h3><p>Every blocker sorted into product, process or training before it reaches the backlog.</p></div>
+  </div>
+</div></section>
 
-<h2>How I would read usage: try it</h2>
-<p class="ui note">Enter the numbers for one group company and one tool, or pick an example. The data is invented; the logic is how I'd decide where to spend the week.</p>
-<div class="check ui">
-  <div class="presets" id="presets"></div>
-  <div class="row"><label for="tr">Operators trained</label><input id="tr" type="number" min="1" value="18"></div>
-  <div class="row"><label for="ac">Active in the tool this week</label><input id="ac" type="number" min="0" value="9"></div>
-  <div class="row"><label for="sh">Share of the week's work done in the tool (%)</label><input id="sh" type="number" min="0" max="100" value="34"></div>
-  <div class="row"><label for="wk">Weeks since go-live</label><input id="wk" type="number" min="0" value="3"></div>
-  <div class="row"><label for="tk">Open questions and tickets from this company</label><input id="tk" type="number" min="0" value="6"></div>
-  <div class="verdict" id="out"></div>
-</div>
+<section class="s me"><div class="w grid">
+  <div>
+    <span class="num">Why me</span>
+    <h2>I've done the operator side and the product side</h2>
+    <p>At Hero MotoCorp I helped take an eProcurement system live for 46+ dealers whose teams had worked on paper and phone for years: user lists, user testing, on-site training, short guides built on their daily cases, and the follow-up after go-live.</p>
+    <p>At Alpas, a Y Combinator-backed AI startup in Berlin, I'm in the product team: I onboard customers, run demos, turn their feedback into requirements and test cases for engineers, and test every release.</p>
+    <div class="contact">pratikw.nemesis@gmail.com · +49 176 2395 4249 · linkedin.com/in/pratikw</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>46+</strong><span>dealers taken live on eProcurement</span></div>
+    <div class="stat"><strong>7+ yrs</strong><span>operations, procurement and product work</span></div>
+    <div class="stat"><strong>Every</strong><span>Alpas release tested by me before customers see it</span></div>
+    <div class="stat"><strong>Berlin</strong><span>ready for on-site weeks across your group companies</span></div>
+  </div>
+</div></section>
 
-<h2>A ticket the product team can act on</h2>
-<p>"Operators don't like it" is a feeling, not a ticket. Here is the shape I would use for a common complaint. The case is invented.</p>
-<div class="ticket ui">
-  <div class="id">Field report · invented example</div>
-  <dl>
-    <dt>Heard</dt><dd>"I prepare the booking in Excel first, then copy it in."</dd>
-    <dt>Seen</dt><dd>4 of 6 operators I sat with on one morning did this, for bookings that customers send as spreadsheets.</dd>
-    <dt>Cost</dt><dd>A few minutes of re-typing per shipment, plus typing errors that only show up later in documents.</dd>
-    <dt>Type</dt><dd>Product gap, not training: they know the screens well. The input format is the problem.</dd>
-    <dt>Meanwhile</dt><dd>A spreadsheet template in the tool's field order, so copying is one paste per row.</dd>
-    <dt>Ask</dt><dd>Can we import a customer booking file, or read it with document AI we already run elsewhere?</dd>
-  </dl>
-</div>
-<p>Two rules I keep with every field report: separate what the user said from what I saw, and decide whether it is a product, process or training issue before it reaches the backlog. Training issues I close myself, with a short how-to, the same week.</p>
-
-<h2>What I would ask of you</h2>
-<ul class="asks">
-  <li>Two days next to the Product Implementation Lead at a group company before I run anything alone.</li>
-  <li>A fixed half hour a week with product to go through field reports, so tickets don't wait for a good moment.</li>
-  <li>A heads-up before releases that change a screen operators use daily, so the cheat sheets change on the same day.</li>
-</ul>
-
-<div class="sign">
-  <p>I would be glad to walk through any of this.</p>
-  <p class="n">Pratik Wankhade</p>
-  <p class="ui note">Berlin · pratikw.nemesis@gmail.com · +49 176 2395 4249 · linkedin.com/in/pratikw</p>
-</div>
-</div>
-
-<p class="foot">Written for Voyfai's Product Implementation Specialist opening, using only the public job posting and my own experience. Example numbers and the ticket are invented to show the method.</p>
+<footer><div class="w">Made by Pratik Wankhade for Voyfai's Product Implementation Specialist opening, using the public posting and my own experience. Nothing here comes from Voyfai's systems.</div></footer>
 
 <script>
 {
-const ex=[["Early, slipping","18","9","34","3","6"],["Steady","24","22","88","9","1"],["Dropped after week 2","15","8","38","5","2"],["Busy but stuck","31","24","61","6","9"]];
-const P=document.getElementById('presets');
-ex.forEach(e=>{const b=document.createElement('button');b.textContent=e[0];b.onclick=()=>{["tr","ac","sh","wk","tk"].forEach((k,i)=>document.getElementById(k).value=e[i+1]);run()};P.appendChild(b)});
-function v(id){return Math.max(0,+document.getElementById(id).value||0)}
-function run(){
- const tr=Math.max(1,v('tr')),ac=Math.min(v('ac'),tr),sh=Math.min(100,v('sh')),wk=v('wk'),tk=v('tk');
- const r=Math.round(ac/tr*100);let cls,lab,L=[];
- if(r>=80&&sh>=75){cls='ok';lab='On track'}else if(r<55||sh<45){cls='risk';lab='Needs me on site'}else{cls='watch';lab='Watch closely'}
- if(sh<45)L.push(`Only ${sh}% of the work is in the tool. Spend a day next to operators and list every case that still runs in email or Excel.`);
- if(r<60)L.push(`${tr-ac} trained operators were not active this week. Call the busiest of them first and ask what stopped them.`);
- if(wk>=4&&sh<50)L.push(`Week ${wk} and still under half: check whether a release or a missing feature broke a daily task, and agree a fix or workaround with the team lead.`);
- if(wk<4&&cls!=='ok')L.push(`Still early. Run a 30-minute follow-up on the two things people ask about most, and find a champion before week 4.`);
- if(tk>=5)L.push(`${tk} open questions: sort them into product, process and training. Close the training ones this week with a short how-to.`);
- if(cls==='ok'){L.push('Ask the champion what worked here and write it into the playbook for the next company.');L.push('Move to a monthly check-in, and keep an eye out for a drop after the next release.')}
- if(cls==='watch'&&L.length<2)L.push('Find the one kind of case that still runs outside the tool, and write a one-page guide for exactly that case with the champion.');
- document.getElementById('out').innerHTML=`<span class="tag ${cls}">${lab}</span><div style="margin-bottom:8px">${r}% of trained operators active · ${sh}% of work in the tool</div><ul>${L.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul>`}
-["tr","ac","sh","wk","tk"].forEach(k=>document.getElementById(k).addEventListener('input',run));run();
+/* ---------- curve ---------- */
+const typ=[0,62,48,40,35,33,31,30,29,29,28,28,28];
+const fol=[0,62,55,58,64,70,75,79,82,84,86,87,88];
+const marks=[
+ [0,"Go-live","Week 0","Be there, not on a call","On site or one call away for the first days. One place to report problems, answered the same day, so small blockers don't push people back to email."],
+ [2,"The quiet drop","Week 2","Find who stopped, and why","Look at usage per person. Visit or call the trained operators who went quiet and ask to see the last thing they did outside the tool."],
+ [4,"Champion","Week 4","Hand the floor to a local","Name the colleague people already ask. Run the follow-up session with them, and write cheat sheets for the cases that still run in Excel."],
+ [8,"Fixes land","Week 8","Close the loop with product","Blockers have come back as fixes or clear workarounds. Tell operators which of their reports changed the product, so they keep reporting."],
+ [12,"Hand over","Week 12","Monthly check-in, next company","The team runs on the tool, the champion owns the guides, and the weekly number keeps watching for a drop after releases."]];
+const X=w=>60+w*(900/12),Y=v=>260-v*2.2;
+const svg=document.getElementById('curve');let mode='both',cur=1;
+function path(a){return a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ')}
+function draw(){
+ let s='';
+ [0,25,50,75,100].forEach(v=>{s+=`<line x1="60" x2="960" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.08)"/><text x="50" y="${Y(v)+4}" fill="#8ea0c6" font-size="12" text-anchor="end">${v}%</text>`});
+ for(let w=0;w<=12;w+=2)s+=`<text x="${X(w)}" y="290" fill="#8ea0c6" font-size="12" text-anchor="middle">wk ${w}</text>`;
+ s+=`<path d="${path(typ)}" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 6"/>`;
+ if(mode==='both'){s+=`<path d="${path(fol)} L ${X(12)} 260 L ${X(0)} 260 Z" fill="rgba(20,184,166,.12)"/><path d="${path(fol)}" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>`;
+  s+=`<text x="${X(12)-4}" y="${Y(88)-12}" fill="#99f6e4" font-size="14" font-weight="700" text-anchor="end">88% of work in the tool</text>`}
+ s+=`<text x="${X(12)-4}" y="${Y(28)+22}" fill="#94a3b8" font-size="14" font-weight="700" text-anchor="end">28%: back to email and Excel</text>`;
+ marks.forEach((m,i)=>{const v=mode==='both'?fol[m[0]]:typ[m[0]],x=X(m[0]),y=Y(v);
+  s+=`<g class="mk${i===cur?' on':''}" data-i="${i}"><circle class="o" cx="${x}" cy="${y}" r="11" fill="${i===cur?'#fbbf24':'#0b1730'}" stroke="#fbbf24" stroke-width="3"/><text x="${x}" y="${y-22}" fill="#fff" font-size="13" font-weight="700" text-anchor="${m[0]===0?'start':m[0]===12?'end':'middle'}">${m[1]}</text></g>`});
+ svg.innerHTML=s;
+ svg.querySelectorAll('.mk').forEach(g=>g.onclick=()=>{cur=+g.dataset.i;draw()});
+ const m=marks[cur];document.getElementById('tip').innerHTML=`<div class="wk">${m[2].replace('Week ','')}<small>week</small></div><div><h3>${m[3]}</h3><p>${m[4]}</p></div>`}
+document.querySelectorAll('#tg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#tg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+draw();
+
+/* ---------- companies ---------- */
+const T=["Compass","Voyfai Customs","Hub"];
+const C=[["Nordhafen Spedition","Hamburg",9,[[24,22,88,1],[8,8,91,0],[24,19,74,2]],"steady"],
+ ["Waal Cargo","Rotterdam",6,[[31,24,61,4],[10,7,58,3],[31,20,52,2]],"mixed"],
+ ["Bałtyk Freight","Gdańsk",3,[[18,9,34,6],[6,2,20,4],[18,11,40,1]],"early"],
+ ["Lago Logistica","Milan",12,[[27,26,93,0],[9,9,95,1],[27,25,90,0]],"steady"],
+ ["Donau Transport","Vienna",5,[[15,8,38,2],[5,4,72,1],[15,6,25,3]],"drop"]];
+let t=0,sel=4;
+const tb=document.getElementById('tools');T.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{t=i;render()};tb.appendChild(b)});
+function st(d){const r=d[1]/d[0];if(d[2]>=75&&r>=.8)return["On track","g","#14b8a6"];if(d[2]<45||r<.55)return["At risk","r","#f97362"];return["Watch","a","#fbbf24"]}
+function ring(p,c){const R=38,L=2*Math.PI*R;return `<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="46" cy="46" r="${R}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 46 46)"/><text x="46" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">${p}%</text></svg>`}
+function acts(c,d){const n=T[t],r=Math.round(d[1]/d[0]*100),L=[];
+ if(d[2]<45)L.push(`Spend a day next to the operators at ${c[0]} and list every ${n} case that still runs in email or Excel.`);
+ if(r<60)L.push(`Call the ${d[0]-d[1]} trained operators who weren't active this week, busiest first, and ask what stopped them.`);
+ if(d[3]>=3)L.push(`Sort the ${d[3]} open questions into product, process and training. Close the training ones this week with a short how-to.`);
+ if(c[4]==="drop")L.push(`Usage fell after week 2. Check whether a release or a missing feature broke a daily task, and agree a fix or workaround with the team lead.`);
+ if(c[4]==="early")L.push(`Still early: run a 30-minute follow-up on the two things people ask about most, and find a champion before week 4.`);
+ if(c[4]==="mixed")L.push(`Ask the champion which kind of case still runs outside ${n}, and write a one-page guide for exactly that case.`);
+ if(c[4]==="steady"){L.push(`Ask the champion what worked here and add it to the playbook for the next company.`);L.push(`Move to a monthly check-in, and watch for a drop after the next release.`)}
+ return L.slice(0,3)}
+function render(){
+ [...tb.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===t));
+ document.getElementById('cos').innerHTML=C.map((c,i)=>{const d=c[3][t],s=st(d);return `<button class="co" data-i="${i}" aria-pressed="${i===sel}">${ring(d[2],s[2])}<div class="nm">${c[0]}</div><div class="ct">${c[1]} · week ${c[2]}</div><span class="st ${s[1]}">${s[0]}</span></button>`}).join('');
+ document.querySelectorAll('.co').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
+ const c=C[sel],d=c[3][t];document.getElementById('ah').textContent=`This week at ${c[0]} · ${T[t]}`;
+ document.getElementById('acts').innerHTML=acts(c,d).map(x=>`<li>${x}</li>`).join('');
+ let tr=0,ac=0,sh=0,tk=0;C.forEach(x=>{const e=x[3][t];tr+=e[0];ac+=e[1];sh+=e[2];tk+=e[3]});
+ const on=C.filter(x=>st(x[3][t])[0]==="On track").map(x=>x[0]),risk=C.filter(x=>st(x[3][t])[0]==="At risk").map(x=>x[0]);
+ document.getElementById('upd').textContent=`${T[t]} · week summary\n\nActive: ${ac} of ${tr} trained operators (${Math.round(ac/tr*100)}%)\nWork in the tool: ${Math.round(sh/C.length)}% average\nOpen questions: ${tk}\n\nOn track: ${on.join(', ')||'none yet'}\nAt risk: ${risk.join(', ')||'none'}\n\nMy focus: ${c[0]}\nFrom product: answers on the top 3 open items${risk[0]?' from '+risk[0]:''}`}
+render();
+document.getElementById('cp').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('upd').textContent);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1500)};
+
+/* ---------- tickets ---------- */
+const K=[
+ ["I do it in Excel first, then copy it in.","Several operators, one company","FR-014","Product",
+  [["What I saw","4 of 6 operators re-type customer bookings that arrive as spreadsheets, about 30 a day."],["Cost","A few minutes per shipment, plus typing errors found later in documents."],["Meanwhile","Spreadsheet template in the tool's field order: one paste per row."],["Ask","Import a customer booking file, or read it with document AI?"],["Priority","<span class='pill'>High · daily volume</span>"]]],
+ ["Customs keeps rejecting my code.","One operator, twice this week","FR-021","Check first",
+  [["What I saw","Same product family failed twice; a colleague's identical case went through."],["Cost","Declaration delayed about half a day each time; operator went back to the old system."],["Meanwhile","Sit side by side with both operators before anything goes to engineering."],["Ask","If it still fails: what does the check validate, and can the error say why?"],["Priority","<span class='pill' style='background:#fef3c7;color:#92400e'>Medium · trust at stake</span>"]]],
+ ["I never know if the update was sent.","Raised in a week-3 follow-up","FR-027","Training",
+  [["What I saw","3 of 5 operators email customers again to be safe."],["Cost","Duplicate messages to customers and time spent checking."],["Meanwhile","Added to the cheat sheet: where the sent status is, with a screenshot."],["Ask","Could the sent status show in the list operators already use?"],["Priority","<span class='pill' style='background:#ccfbf1;color:#0f766e'>Low · workaround works</span>"]]]];
+let k=0;const sw=document.getElementById('swap');
+K.forEach((x,i)=>{const b=document.createElement('button');b.textContent='Case '+(i+1);b.onclick=()=>{k=i;rk()};sw.appendChild(b)});
+function rk(){[...sw.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const x=K[k];
+ document.getElementById('said').innerHTML=`<q>${x[0]}</q><small>${x[1]}</small>`;
+ document.getElementById('tid').textContent='Field report '+x[2];document.getElementById('ttype').textContent=x[3];
+ document.getElementById('tdl').innerHTML=x[4].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
+rk();
 }
 </script>
 </body></html>
